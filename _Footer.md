@@ -1,6 +1,3 @@
-
-***
-
 <div align="center">
 Proudly created by Tejas Nayak
 
