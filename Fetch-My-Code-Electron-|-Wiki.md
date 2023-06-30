@@ -1,3 +1,5 @@
+&nbsp;
+
 ### Creating a project
 On login, you will be redirected to the dashboard.<br>
 1) Click on new project
@@ -13,6 +15,8 @@ Token is the fine-grained token with read-only permissions to your repository wh
 
 Fill in the other details with respect to your project.
 ```
+
+&nbsp;
 
 ### Installation
 Open your code editor.
@@ -71,12 +75,16 @@ Sample:
 </html>
 ```
 
+Upload a release on the GitHub repository and set it as the latest release.
+
 Open Terminal and run `electron .`
 
-Your receiver-end is now ready.
-Now, you just have to edit your repository and your app is automatically updated.
+Your receiver end is now ready.
+Now, you just have to upload a release on the GitHub repository, set it as the latest release, restart your application, and your app is automatically updated.
 
-### Syntaxes
+&nbsp;
+
+### Important Syntaxes
 <details>
 <summary>Syntax for fetching files served through the API.</summary>
 
@@ -86,3 +94,90 @@ Now, you just have to edit your repository and your app is automatically updated
 <a href="fmc:///sample.html">Click Me!</a>
 ```
 </details>
+
+<details>
+<summary>Syntax for fetching local files.</summary>
+
+In 'package.json'
+```json
+{
+  "build": {
+    "extraResources": [
+      {
+        "from": relative-path,
+        "to": new file or folder name
+      },
+      {
+        "from": "bootstrap-5.0.2-dist",
+        "to": "bootstrap-5.0.2-dist"
+      }
+    ]
+  }
+}
+```
+
+```html
+<link rel="stylesheet" href="fmc:///style.css">
+<script src="fmc:///style.css"></script>
+<a href="fmc:///sample.html">Click Me!</a>
+```
+</details>
+
+<details>
+<summary>Syntax for require statements.</summary>
+
+```js
+(async () => {
+  let fs = await require("fs");
+  let modules = await require("fmc:///modules");
+  let { main } = await require("fmc:///main");
+  let app = (await require("@electron/remote")).app;
+})();
+```
+</details>
+
+<details>
+<summary>Syntax for loading images in CSS and HTML.</summary>
+
+<br>
+Currently fetching images from GitHub is not possible. However you can load them just like fetching local files.
+
+In 'package.json'
+```json
+{
+  "build": {
+    "extraResources": [
+      {
+        "from": relative-path,
+        "to": new file or folder name
+      },
+      {
+        "from": "bootstrap-5.0.2-dist",
+        "to": "bootstrap-5.0.2-dist"
+      }
+    ]
+  }
+}
+```
+
+In '.css' files
+```css
+.bg {
+  background: url(fmc:///editor_bg.png);
+}
+```
+
+In '.html' files, loading images,
+
+```html
+<img src="fmc:///editor_bg.png">
+```
+</details>
+
+&nbsp;
+
+Have fun building your remote electron.js application.
+
+&nbsp;
+
+Kindly donate and support this project -> [Donate](https://github.com/tj-likes-coding/serve-my-code-api/tree/main#donate---help-keep-this-service-up)
