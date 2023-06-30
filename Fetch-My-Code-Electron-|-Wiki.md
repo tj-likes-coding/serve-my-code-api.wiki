@@ -1,4 +1,3 @@
-&nbsp;
 
 ### Creating a project
 On login, you will be redirected to the dashboard.<br>
